@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import ProfileCard from "../components/ProfileCard";
 
@@ -6,7 +7,7 @@ const developers = [
     id: "1",
     name: "Maurice Coker",
     role: "Mobile Developer in Training",
-    location:"Lagos, Nigeria",
+    location: "Lagos, Nigeria",
     bio: "Learning to build mobile apps with React Native, Expo and TypeScript.",
     skills: ["React", "TypeScript", "Expo", "Git"],
   },
@@ -31,28 +32,32 @@ const developers = [
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text style={styles.heading}>Developer Directory</Text>
-
-      <Text style={styles.subtitle}>
-        Meet developers and explore their skills.
-      </Text>
-
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.list}
-      >
-        {developers.map((developer) => (
-           <ProfileCard
-           key={developer.id}
-           name={developer.name}
-           role={developer.role}
-           location={developer.location}
-           bio={developer.bio}
-           skills={developer.skills}
-         />
-        ))}
-      </ScrollView>
-    </View>
+    <Text style={styles.heading}>Developer Directory</Text>
+  
+    <Link href="/dashboard" style={styles.dashboardLink}>
+      Open Day 3 Flexbox Practice
+    </Link>
+  
+    <Text style={styles.subtitle}>
+      Meet developers and explore their skills.
+    </Text>
+  
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={styles.list}
+    >
+      {developers.map((developer) => (
+        <ProfileCard
+          key={developer.id}
+          name={developer.name}
+          role={developer.role}
+          location={developer.location}
+          bio={developer.bio}
+          skills={developer.skills}
+        />
+      ))}
+    </ScrollView>
+  </View>
   );
 }
 
@@ -76,5 +81,11 @@ const styles = StyleSheet.create({
   },
   list: {
     paddingBottom: 30,
+  },
+  dashboardLink: {
+    color: "#60A5FA",
+    fontSize: 16,
+    fontWeight: "bold",
+    marginBottom: 16,
   },
 });
