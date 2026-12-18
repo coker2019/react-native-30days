@@ -12,6 +12,8 @@ import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { Link } from "expo-router";
 
+
+
 export default function TabTwoScreen() {
   const safeAreaInsets = useSafeAreaInsets();
   const insets = {
@@ -19,6 +21,8 @@ export default function TabTwoScreen() {
     bottom: safeAreaInsets.bottom + BottomTabInset + Spacing.three,
   };
   const theme = useTheme();
+
+
 
   const contentPlatformStyle = Platform.select({
     android: {
@@ -128,6 +132,7 @@ export default function TabTwoScreen() {
           Open Contact Form
         </Link>
       </Pressable>
+
     </ScrollView>
   );
 }
@@ -191,7 +196,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     alignItems: "center",
   },
-  
+
   contactLink: {
     color: "#FFFFFF",
     fontSize: 16,
